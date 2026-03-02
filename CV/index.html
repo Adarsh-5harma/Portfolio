@@ -1,139 +1,323 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <link rel="icon" type="image/x-icon" href="pp.jpg" style="border-radius: 50%;">
-<meta charset="UTF-8">
-<meta http-equiv=“Pragma” content=”no-cache”>
-<meta http-equiv=“Expires” content=”-1″>
-<meta http-equiv=“CACHE-CONTROL” content=”NO-CACHE”>
-<!-- CSS Stylesheets -->
-<link rel="stylesheet" href="css/master.css">
-<!-- Latest compiled and minified CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Adarsh Sharma - AI/ML Enthusiast, Web Developer & Intelligent Systems Designer">
+    <title>Adarsh Sharma | Portfolio</title>
 
-<!-- Latest compiled JavaScript -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<title>Adarsh_portfolio</title>
-<style>
-    body {
-        background-color: #000000;
-        color: white;
-    }
-    #hw{
-        padding-top: 50px;
-    }
-    #about{
-      display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="pp.jpg">
 
-    }
-</style>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Styles: Deep black theme with subtle amber/orange-gold accents for a classic, elegant look -->
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --text: #f0f0f0;
+            --text-muted: #bbbbbb;
+            --accent: #ffb74d; /* Warm amber/orange for subtle highlights */
+            --accent-hover: #ffcc80;
+            --card-bg: #1a1a1a;
+            --border: #333333;
+            --navbar-text: #ffffff;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        .navbar {
+            background: transparent !important;
+            transition: all 0.4s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(15,15,15,0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+        .navbar .nav-link {
+            color: var(--navbar-text) !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .navbar .nav-link:hover {
+            color: var(--accent) !important;
+        }
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,183,77,0.1), rgba(0,0,0,0.8));
+        }
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        .btn-primary {
+            background: var(--accent);
+            border: none;
+            padding: 12px 32px;
+            font-weight: 500;
+            transition: all 0.3s;
+            color: #000;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255,183,77,0.3);
+            color: #000;
+        }
+        section {
+            padding: 120px 0;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--text);
+        }
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s;
+        }
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(255,183,77,0.15);
+        }
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(255,183,77,0.2);
+        }
+        .project-img {
+            height: 240px;
+            object-fit: cover;
+        }
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: var(--border);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; text-align: left; }
+        .timeline-dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            top: 25px;
+            left: calc(50% - 8px);
+        }
+        footer {
+            background: #000;
+            padding: 60px 0 30px;
+        }
+        .social-link {
+            font-size: 1.8rem;
+            margin: 0 15px;
+            color: var(--text);
+            transition: color 0.3s;
+        }
+        .social-link:hover { color: var(--accent); }
+    </style>
 </head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="70">
 
-<body >
-    <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">
-            <img src="pp.jpg" alt="Avatar Logo" style="width:50px;" class="rounded-pill"> 
-          </a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="collapsibleNavbar">
-            <ul class="navbar-nav">
-              <li class="nav-item">
-                <a class="nav-link" href="#about">About</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#skills">Skills</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#projects">Projects</a>
-              </li>   
-              <li class="nav-item">
-                <a class="nav-link" href="#career">career</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#contact">contact</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://www.linkedin.com/in/adarsh-sharma-b8096227b/" target="_blank">Linkedin</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="https://ltu.edu.np/" target="_blank">University</a>
-              </li>
-              <li class="nav-item">
-                  <a class="nav-link" href="https://github.com/Adarsh-5harma" target="_blank">Github</a>
-              </li>
-            </ul>
-          </div>
+    <!-- Navbar (It's here! Fixed at the top, transparent initially, becomes solid on scroll, with white text for visibility on dark/hero background) -->
+    <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="pp.jpg" alt="Adarsh" class="rounded-circle" style="width:50px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#career">Career</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
         </div>
-      </nav>
-   
-<section id="about" style=""> <h2 id="hw">HELLO WORLD!</h2>
-<h6><i>STEAM ENTHUSIAST</i></h6>
-<p><Q> I'm a creative designer,<br> Doer and problem Solver, <br>Learner aspiring AI ML & web Development</Q> </p>
-<div><a href="#contact"><button type="button" class="btn btn-light">Hire Me</button></a>
+    </nav>
 
-  <a href="#career"><button type="button" class="btn btn-outline-info">Career</a>
-</button></div>
+    <!-- Hero Section -->
+    <section id="about" class="hero" data-aos="fade-up">
+        <div class="container">
+            <h1>Hello World!</h1>
+            <h4 class="text-muted mb-4"><em>STEAM Enthusiast | Ikigai Practitioner</em></h4>
+            <p class="lead">
+                Creative Intelligent System designer, doer, and problem solver. Lifelong learner aspiring to master AI/ML and Software.
+            </p>
+            <div>
+                <a href="#contact" class="btn btn-primary btn-lg me-3">Hire Me</a>
+                <a href="#projects" class="btn btn-outline-light btn-lg">View Projects</a>
+            </div>
+        </div>
+    </section>
 
-</section>
-<section id="skills">skills</section>
-<p>wordpress <br>
-HTML <br>
-CSS <br>
-JS <br>
-Bootstrap</p>
+    <!-- Skills -->
+    <section id="skills" class="bg-dark" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fab fa-python fa-3x mb-3 text-white"></i><p>Python</p></div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fas fa-server fa-3x mb-3 text-white"></i><p>Django</p></div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fas fa-chart-bar fa-3x mb-3 text-white"></i><p>NumPy</p></div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fas fa-table fa-3x mb-3 text-white"></i><p>Pandas</p></div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fas fa-chart-line fa-3x mb-3 text-white"></i><p>Matplotlib</p></div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fas fa-brain fa-3x mb-3 text-white"></i><p>Scikit-learn</p></div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fab fa-js fa-3x mb-3 text-white"></i><p>JavaScript</p></div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fas fa-database fa-3x mb-3 text-white"></i><p>MySQL</p></div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fab fa-git-alt fa-3x mb-3 text-white"></i><p>Git & GitHub</p></div></div>
+                <div class="col-6 col-md-4 col-lg-3"><div class="skill-card"><i class="fab fa-html5 fa-3x mb-3 text-white"></i><p>HTML & CSS</p></div></div>
+            </div>
+        </div>
+    </section>
 
-<section id="projects">projects</section>
+    <!-- Projects -->
+    <section id="projects" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="project-card" data-aos="zoom-in">
+                        <img src="https://pub.mdpi-res.com/admsci/admsci-14-00017/article_deploy/html/images/admsci-14-00017-ag.png?1705742213" class="project-img w-100" alt="Mero-Uni Note and Resource Sharing Website">
+                        <div class="p-4">
+                            <h5>Mero-Uni Note and Resource Sharing Website</h5>
+                            <p class="text-muted">A collaborative web platform designed for university students to upload, download, categorize, and share study notes, resources, and materials securely.</p>
+                            <p><strong>Key Features:</strong><br>
+                            • User authentication and profiles<br>
+                            • File upload/download (PDFs, docs) with subject/semester categorization<br>
+                            • Search, rating, and comment system<br>
+                            • Admin moderation for quality<br><br>
+                            <strong>Tech Stack:</strong> Django, JavaScript, MySQL, Bootstrap</p>
+                            <a href="https://github.com/Adarsh-5harma" target="_blank" class="btn btn-outline-light btn-sm me-2">GitHub</a>
+                            <a href="mero-uni.com" class="btn btn-primary btn-sm">Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Career Timeline -->
+    <section id="career" class="bg-dark" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Career Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <h4>2025</h4>
+                    <p>Developer at Cyberium Tech</p>
+                </div>
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <h4>2024</h4>
+                    <p>Started B.Tech in Computer Science & Artificial Intelligence</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Contact -->
+    <section id="contact" data-aos="fade-up">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <form id="contactForm">
+                        <div class="mb-4"><input type="text" class="form-control bg-dark border-secondary text-white" placeholder="Your Name" required></div>
+                        <div class="mb-4"><input type="email" class="form-control bg-dark border-secondary text-white" placeholder="Your Email" required></div>
+                        <div class="mb-4"><input type="text" class="form-control bg-dark border-secondary text-white" placeholder="Subject"></div>
+                        <div class="mb-4"><textarea class="form-control bg-dark border-secondary text-white" rows="5" placeholder="Message" required></textarea></div>
+                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<section id="career"><h1>career</h1></section>
-<p>started studying B.Tech in CS&AI</p>
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <div class="mb-4">
+                <a href="https://www.linkedin.com/in/adarsh-sharma-b8096227b/" target="_blank" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Adarsh-5harma" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="https://www.kaggle.com/adar5hsharma" target="_blank" class="social-link"><i class="fab fa-kaggle"></i></a>
+            </div>
+            <p>&copy; 2026 Adarsh Sharma. All rights reserved.</p>
+        </div>
+    </footer>
 
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
 
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
 
-
-
-<section class="container-fluid" id="contact">contact
-    <div class="col-sm-6"> 
-
-    </div>
-    <div class="col-sm-6" style=" display: flex; justify-content: center;">
-        <form action="#">
-            <div class="mb-3 mt-3">
-                <input type="text" placeholder="Your Name" class="form-control" id="name"><br>
-                <input type="email" class="form-control" id="email" placeholder="Enter email" name="email">
-              </div>
-              <div class="mb-3">
-                <input type="text" class="form-control" id="subject" placeholder="subject" name="sub">
-              </div>
-              <div class="mb-3">
-                  <textarea name="txt" id="meessage" placeholder="Message" class="form-control"></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Send Message</button>
-        </form>
-    </div>
-
-
-</section>
-</body><br>
-
-<footer class="container-fluid">
-    
-        <div class="col-sm-3">About</div>
-        <div class="col-sm-3">Links</div>
-        <div class="col-sm-3">Services</div>
-        <div class="col-sm-3">Query?</div>
-    </div>
-    <p class="copyright-text">© Copyright 2025 _______ IkIGAI </p>
-</footer>
-
-<!-- Our codes -->
-<script src="js/main.js"></script>
+        // Simple form alert
+        document.getElementById('contactForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Message sent! (Simulation)');
+        });
+    </script>
+</body>
+</html>
